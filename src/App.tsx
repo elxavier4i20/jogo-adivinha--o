@@ -1,10 +1,11 @@
 import styles from "./app.module.css";
 
-import { Tip } from "./components/Header/Tip";
+import { Tip } from "./components/Tip";
 import { Button } from "./components/Button";
 import { Input } from "./components/Input";
-import { Letter } from "./components/Header/Letter";
+import { Letter } from "./components/Letter";
 import { Header } from "./components/Header";
+import { LettersUsed } from "./components/LettersUsed";
 
 function App() {
   function handleRestartGame() {
@@ -32,6 +33,8 @@ function App() {
           <Input autoFocus maxLength={1} placeholder="?" />
           <Button title="Confirmar" />
         </div>
+
+        <LettersUsed />
       </main>
     </div>
   );
