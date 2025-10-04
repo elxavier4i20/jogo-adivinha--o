@@ -49,6 +49,7 @@ function App() {
     );
 
     if (exists) {
+      setLetter("");
       return alert("Você já tentou essa letra" + value);
     }
 
@@ -65,9 +66,29 @@ function App() {
     setLetter("");
   }
 
+  function endGame(message: string) {
+    alert(message);
+    startGame();
+  }
+
   useEffect(() => {
     startGame();
   }, []);
+
+  useEffect(() => {
+    if (!challenge) {
+      return;
+    }
+    setTimeout(() => {
+      if (score === challenge.word.length) {
+        return endGame("Parabéns! Você ganhou!");
+      }
+      const attemptLimit = challenge.word.length + ATTEMPTS_MARGIN;
+      if (lettersUsed.length === attemptLimit) {
+        return endGame("Suas tentativas acabaram! Tente novamente.");
+      }
+    }, 200);
+  }, [score, lettersUsed.length]);
 
   if (!challenge) {
     return;
