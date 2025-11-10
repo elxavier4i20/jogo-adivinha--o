@@ -1,7 +1,7 @@
 import styles from "./styles.module.css";
 
 type Props = {
-  value: string;
+  value?: string;
   size?: "default" | "small";
   color?: "default" | "correct" | "wrong";
 };
